@@ -1,3 +1,4 @@
+@import "schatteneffekte.css";
 /* ==========================================================================
    CleanTech – Industrial High-End Blue
    Haltung: stark, präzise, ruhig · Blau führt, Logo-Grün bleibt im Logo
@@ -636,3 +637,137 @@ mark.platzhalter{background:#fff1c2;color:#6b4b00;padding:.05em .35em;border:1px
 @supports (content-visibility:auto){
   #branchen,#technologie,#projekte,.band,#ueber,#ablauf,#faq,.footer{content-visibility:auto;contain-intrinsic-size:auto 1000px}
 }
+
+/* ==========================================================================
+   PREMIUM VISUAL UPDATE · Typografie mit Tiefe, Bildsystem, Buttons, Navigation
+   ========================================================================== */
+:root{--r-btn:14px;--r-bild:14px;--r-flaeche:18px;--r-feld:12px}
+
+/* Ebene 1 · Hintergrund mit feiner Körnung, Übergänge mit Lichtkante */
+.hero{background:url("../img/koernung.png"),radial-gradient(90% 70% at 85% 30%,rgb(23 60 86 / .55),transparent 70%),var(--c-mitternacht)}
+.dunkel{background:url("../img/koernung.png"),var(--c-mitternacht)}
+.vergleich-sektion{background:url("../img/koernung.png"),radial-gradient(70% 90% at 80% 20%,rgb(23 60 86 / .9),transparent 70%),var(--c-mitternacht)}
+.technologie{background:url("../img/koernung.png"),linear-gradient(180deg,var(--c-mitternacht),var(--c-navy))}
+.kontakt{background:url("../img/koernung.png"),radial-gradient(60% 70% at 10% 0%,rgb(23 60 86 / .8),transparent 70%),var(--c-mitternacht)}
+.footer{background:url("../img/koernung.png"),#040c15}
+.silber{background:linear-gradient(180deg,#f6f9fb,#edf2f6)}
+.dunkel::before{content:"";position:absolute;left:0;right:0;top:0;height:1px;background:linear-gradient(90deg,transparent,rgb(0 184 240 / .45) 50%,transparent);pointer-events:none}
+
+/* Ebene 4 · Überschriften mit Materialwirkung */
+.h2{letter-spacing:-.026em;line-height:1.08}
+.hero h1{letter-spacing:-.034em;line-height:1}
+.kernleistung__text h3,.projekt__text h3,.anwendung--gross h3{letter-spacing:-.024em}
+@supports ((-webkit-background-clip:text) or (background-clip:text)){
+  /* Weiß mit minimaler silberner Lichtkante */
+  .hero h1 .zeile,.dunkel .h2,.band blockquote{background:linear-gradient(180deg,#fff 0%,#fff 50%,#e2eaf0 76%,#b8c7d3 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+  /* Blau mit leicht metallischer Oberfläche */
+  .hero h1 .hero__akzent{background:linear-gradient(180deg,#b2efff 0%,#45d1f8 28%,#00b8f0 52%,#0094cc 76%,#3bc9f4 100%);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none}
+  /* Navy auf hellen Flächen mit feinem Stahlverlauf */
+  .hell .h2,.silber .h2,.kernleistung__text h3,.anwendung--gross h3,.projekt__text h3{background:linear-gradient(180deg,#1a3b57 0%,#0b2236 55%,#06121f 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+}
+/* Tiefe über Filter (bleibt bei Verlaufsschrift sichtbar): Kontakt- plus Streuschatten, nur y-Versatz */
+.hero h1{filter:drop-shadow(0 1px 1px rgb(0 0 0 / .55)) drop-shadow(0 12px 26px rgb(0 0 0 / .42))}
+.dunkel .h2,.band blockquote{filter:drop-shadow(0 1px 1px rgb(0 0 0 / .5)) drop-shadow(0 8px 20px rgb(0 0 0 / .32))}
+.hell .h2,.silber .h2,.kernleistung__text h3,.anwendung--gross h3,.projekt__text h3{filter:drop-shadow(0 1px 1px rgb(12 28 44 / .16)) drop-shadow(0 8px 18px rgb(12 28 44 / .09))}
+@media (min-width:900px){.hero h1 .zeile{white-space:nowrap}}
+@media (max-width:600px){h2,h3,.tab,.tech__tab{-webkit-hyphens:auto;hyphens:auto;overflow-wrap:break-word}}
+
+/* Buttons · Ruhe Ebene 2, Hover Ebene 3 + 2 px, Klick Ebene 1 + Druck */
+.btn{border-radius:var(--r-btn);padding:0 1.7rem;gap:.7rem;letter-spacing:.008em;transition:transform .24s var(--auf-ease),box-shadow .24s var(--auf-ease),background .24s var(--auf-ease),border-color .24s,color .24s}
+.btn--klein{padding:0 1.2rem;border-radius:12px}
+.btn svg{width:17px;height:17px}
+.btn--primaer{background:linear-gradient(180deg,#45d2fa 0%,#14bff2 46%,#00a9e1 100%);color:#03121d;border:1px solid rgb(0 104 146 / .55);
+  box-shadow:inset 0 1px 0 rgb(255 255 255 / .55),inset 0 -1px 0 rgb(0 76 110 / .3),0 1px 2px -.5px rgb(4 44 60 / .5),0 8px 18px -6px rgb(4 44 60 / .5)}
+.btn--primaer:hover{background:linear-gradient(180deg,#6edcfd 0%,#2cc8f6 46%,#03b0e8 100%);transform:translateY(-2px);
+  box-shadow:inset 0 1px 0 rgb(255 255 255 / .6),inset 0 -1px 0 rgb(0 76 110 / .28),0 2px 3px -1px rgb(4 44 60 / .45),0 16px 30px -8px rgb(0 130 180 / .45)}
+.btn--primaer:active{transform:scale(.98);transition-duration:.12s;box-shadow:inset 0 2px 3px rgb(0 70 100 / .35),0 1px 1px rgb(4 44 60 / .35)}
+.btn--linie{background:linear-gradient(180deg,rgb(255 255 255 / .94),rgb(236 242 246 / .94));border:1px solid #6f8fa7;color:var(--c-text);box-shadow:inset 0 1px 0 #fff,var(--e2)}
+.btn--linie:hover{background:linear-gradient(180deg,#fff,#f1f5f8);border-color:#4f7590;color:var(--c-text);transform:translateY(-2px);box-shadow:inset 0 1px 0 #fff,var(--e3)}
+.btn--linie:active{transform:scale(.98);transition-duration:.12s;box-shadow:inset 0 1px 2px rgb(12 28 44 / .15)}
+.hero .btn--linie,.dunkel .btn--linie,.mobilmenue .btn--linie,.header .btn--linie,.cta-leiste .btn--linie{background:linear-gradient(180deg,rgb(220 229 236 / .12),rgb(220 229 236 / .04));border:1px solid rgb(176 208 228 / .45);color:#fff;
+  -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);box-shadow:inset 0 1px 0 rgb(255 255 255 / .14),0 1px 2px rgb(0 0 0 / .35),0 8px 18px -8px rgb(0 0 0 / .45)}
+.hero .btn--linie:hover,.dunkel .btn--linie:hover,.mobilmenue .btn--linie:hover,.header .btn--linie:hover,.cta-leiste .btn--linie:hover{background:linear-gradient(180deg,rgb(220 229 236 / .18),rgb(220 229 236 / .07));border-color:rgb(176 208 228 / .78);color:#fff;transform:translateY(-2px);
+  box-shadow:inset 0 1px 0 rgb(255 255 255 / .18),0 2px 3px rgb(0 0 0 / .35),0 14px 28px -10px rgb(0 0 0 / .5)}
+.hero .btn--linie:active,.dunkel .btn--linie:active,.mobilmenue .btn--linie:active,.header .btn--linie:active{transform:scale(.98);box-shadow:inset 0 1px 2px rgb(0 0 0 / .3)}
+.btn--zurueck svg{transform:scaleX(-1)}
+.btn--zurueck:hover svg{transform:scaleX(-1) translateX(3px)}
+.btn:focus-visible{outline-offset:3px}
+@media (prefers-reduced-motion:reduce){.btn:hover,.btn:active{transform:none}}
+/* Weitere Bedienelemente im selben Radius-System */
+.sprache summary,.menue-knopf,.hero__pause,.filter__knopf{border-radius:12px}
+.feld input,.feld select,.feld textarea{border-radius:var(--r-feld);box-shadow:inset 0 1px 2px rgb(0 0 0 / .35)}
+.fotos__zone{border-radius:var(--r-feld)}
+.chips li{border-radius:8px}
+.filter__knopf{box-shadow:var(--e1);transition:transform .24s var(--auf-ease),box-shadow .24s var(--auf-ease),background-color .18s,color .18s,border-color .18s}
+.filter__knopf:hover{transform:translateY(-1px);box-shadow:var(--e2)}
+@media (max-width:999px){.tab{border-radius:12px}}
+
+/* Navigation · schwebt beim Scrollen als Milchglas-Leiste mit feiner Lichtkante */
+.header__in{position:relative;border:1px solid transparent;transition:height .3s var(--auf-ease),margin .3s var(--auf-ease),padding .3s var(--auf-ease),background-color .3s,border-color .3s,box-shadow .3s,border-radius .3s}
+.header.ist-gescrollt{background:transparent;-webkit-backdrop-filter:none;backdrop-filter:none;box-shadow:none}
+.header.ist-gescrollt .header__in{height:64px;margin-top:10px;padding:0 10px 0 18px;background:rgb(9 27 44 / .66);-webkit-backdrop-filter:saturate(1.35) blur(18px);backdrop-filter:saturate(1.35) blur(18px);
+  border-color:rgb(220 229 236 / .10);border-radius:18px;box-shadow:inset 0 1px 0 rgb(255 255 255 / .07),0 4px 10px rgb(0 0 0 / .35),0 18px 40px -16px rgb(0 0 0 / .55)}
+.header.ist-gescrollt .header__in::after{content:"";position:absolute;left:24px;right:24px;bottom:-1px;height:1px;background:linear-gradient(90deg,transparent,rgb(0 184 240 / .6),transparent)}
+.header.header--fest.ist-gescrollt .header__in{height:76px;margin-top:0;padding:0;background:none;border-color:transparent;border-radius:0;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none}
+.header.header--fest.ist-gescrollt .header__in::after{display:none}
+.nav a[aria-current="true"]{color:#fff;font-weight:600}
+.sprache ul{border-radius:14px;overflow:hidden;background:rgb(11 34 54 / .92);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);box-shadow:var(--e3)}
+.sprache a{border-radius:10px}
+/* Sprachwahl auf Mobilgeräten ausschließlich im geöffneten Menü */
+@media (max-width:1239px){.header .sprache{display:none}.menue-knopf{margin-left:auto}}
+.mobil-sprache p{font-family:var(--ff-mono);font-size:var(--fs--2);letter-spacing:.14em;text-transform:uppercase;color:var(--c-dunkel-text-2);margin:0 0 var(--s-3)}
+.mobil-sprache ul{display:grid;grid-template-columns:1fr 1fr;gap:var(--s-2)}
+.mobilmenue .mobil-sprache a{display:flex;justify-content:flex-start;gap:.65rem;align-items:center;padding:.8rem 1rem;border:1px solid var(--c-dunkel-linie);border-radius:12px;font-family:var(--ff);font-size:1rem;font-weight:500}
+.mobilmenue .mobil-sprache a::after{display:none}
+.mobil-sprache a b{font-family:var(--ff-mono);font-size:var(--fs--2);font-weight:500;color:var(--c-electric)}
+.mobilmenue .mobil-sprache a[aria-current="page"]{background:var(--c-electric);color:var(--c-mitternacht);border-color:var(--c-electric)}
+.mobil-sprache a[aria-current="page"] b{color:var(--c-mitternacht)}
+
+/* Startbereich · Inhalt vertikal zentriert, Bild verschmilzt mit dem Hintergrund */
+@media (min-width:900px){
+  .hero{display:flex;flex-direction:column;justify-content:center}
+  .hero__inhalt{padding-top:calc(76px + 2.5rem);padding-bottom:calc(var(--s-8) + 1rem)}
+}
+.hero__folie{filter:contrast(1.06) saturate(.9) brightness(.96)}
+
+/* Ebene 2 · Bildsystem: Radius, Hairline, Höhe, filmische Korrektur, ruhiger Zoom */
+.rahmen-technik::before{top:12px;left:12px;opacity:.9}
+.rahmen-technik::after{bottom:12px;right:12px;opacity:.9}
+.kernleistung__bild{border-radius:var(--r-bild);overflow:hidden;box-shadow:var(--kante),var(--e2)}
+.kernleistung__bild picture,.tabs__bild picture{display:block;position:relative;height:100%}
+.anwendung{border-bottom:0}
+.anwendung picture{display:block;position:relative;overflow:hidden;border-radius:var(--r-bild);box-shadow:var(--kante),var(--e2)}
+.anwendung picture::after,.kernleistung__bild picture::after,.tabs__bild picture::after{content:"";position:absolute;inset:0;pointer-events:none;border-radius:inherit;mix-blend-mode:multiply;
+  background:radial-gradient(130% 100% at 50% 35%,transparent 60%,rgb(6 18 31 / .22) 100%),linear-gradient(180deg,rgb(0 60 100 / .04),rgb(6 18 31 / .10))}
+.anwendung img,.kernleistung__bild img,.tabs__bild img,.band__bild img{filter:contrast(1.06) saturate(.9) brightness(.97)}
+.anwendung img,.kernleistung__bild img,.tabs__bild img,.bildrahmen img{transition:transform 1.4s var(--auf-ease),filter .4s var(--auf-ease)}
+@media (hover:hover) and (prefers-reduced-motion:no-preference){
+  .anwendung:hover img,.kernleistung:hover .kernleistung__bild img,.tabs__panel:hover .tabs__bild img,.bildrahmen:hover img{transform:scale(1.04)}
+}
+.anwendung:hover img{filter:contrast(1.08) saturate(1) brightness(1)}
+.tabs__bild{overflow:hidden}
+.bildrahmen,.vs__buehne{border-radius:var(--r-bild);box-shadow:var(--kante),var(--e2)}
+.dunkel .vs__buehne{box-shadow:var(--kante),var(--e3)}
+
+/* Ebene 3 · transparente Flächen und technische Elemente */
+.tabs__panel{border:0;border-radius:var(--r-flaeche);overflow:hidden;box-shadow:var(--kante),var(--e2)}
+.verfahren{border-radius:20px;box-shadow:var(--e3)}
+.anfrage{border-radius:20px;box-shadow:var(--e3)}
+.anfrage::before{border-radius:20px 20px 0 0}
+.karte-person{border-radius:16px;box-shadow:var(--e1)}
+.person{border-radius:12px;box-shadow:var(--kante),var(--e1)}
+.karte,.tech__visual{border-radius:var(--r-flaeche);overflow:hidden}
+.karte{box-shadow:var(--kante),var(--e3)}
+
+/* Leistungsraster · jede Reihe gefüllt, keine Lücken */
+@media (min-width:1100px){
+  .anwendungen>.anwendung:nth-child(n){grid-column:span 4;margin-top:0}
+  .anwendungen>.anwendung--gross:nth-child(n){grid-column:span 8;grid-template-columns:1.3fr 1fr;align-items:stretch}
+  .anwendung--gross picture{height:100%}
+  .anwendung--gross .anwendung__text{align-self:end;border-bottom:0}
+}
+/* Verlaufsschrift: Unter- und Oberlängen (g, p, Ä) vollständig im gefüllten Bereich halten */
+.hero h1 .zeile{padding:.06em 0 .12em;margin-bottom:-.1em}
+.dunkel .h2,.hell .h2,.silber .h2,.kernleistung__text h3,.anwendung--gross h3,.projekt__text h3,.band blockquote{padding-block:.04em .12em}
+/* Letzte große Kachel über die volle Breite, damit keine Lücke bleibt */
+@media (min-width:1100px){.anwendungen>.anwendung--gross:last-child{grid-column:1 / -1;grid-template-columns:1.6fr 1fr}.anwendung--gross:last-child img{min-height:400px}}
